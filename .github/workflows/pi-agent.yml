@@ -44,7 +44,7 @@ jobs:
       - uses: shaftoe/pi-coding-agent-action@v2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          provider: openai
+          provider: deepseek
           model: deepseek-flash
           token: ${{ secrets.API_KEY }}
           base_url: ${{ secrets.API_BASE_URL }}
