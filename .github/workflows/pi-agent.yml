@@ -1,12 +1,12 @@
-# Pi Agent —— GitHub Action 独立模板（项目级，与本机 Pi 安装无关）
+# Pi Agent —— GitHub Action（项目级，与本机 Pi 安装无关）
 #
-# 启用步骤：
-#   1. 复制本文件到目标仓库的 .github/workflows/pi-agent.yml
-#   2. 把下面 if 中的 YOUR_GITHUB_USERNAME 改成允许触发的 GitHub 用户名（可加多个）
-#   3. 把 model 的 YOUR_MODEL_ID 改成实际模型 id
-#   4. 在仓库 Settings → Secrets and variables → Actions 里添加两个 secret：
-#        API_KEY      = 模型服务商的 API key
-#        API_BASE_URL = OpenAI 兼容端点地址，如 https://api.xxx.com/v1
+# 本项目配置（G27 / Machine）：
+#   - 触发用户：kuriesput（仓库 owner 也自动允许）；新增组员时在 if 中追加
+#     github.actor == '用户名'
+#   - 模型：bailian/deepseek-v4.1-flash（阿里云百炼 OpenAI 兼容端点）
+#   - 端点与密钥：GitHub Secrets API_BASE_URL / API_KEY，不写入仓库
+#   - 模型在 ~/.pi/agent/models.json 中注册为自定义 provider `bailian`
+#     （见下方 Configure Alibaba Cloud Bailian provider 步骤）
 #
 # 安全默认值：只有指定用户能用 /pi 评论触发；不自动审查 fork 的 PR。
 # update_comment: true —— 每次运行更新同一条评论，不刷屏。
