@@ -14,6 +14,10 @@
 # 请换 PAT 并加 workflow scope。
 # CI 里不要加载 memory 等有状态扩展：
 # 无交互环境下只会增加不确定性和 token 开销。
+#
+# 本项目：DeepSeek V4.1 Flash 通过阿里云百炼（DashScope）的 OpenAI 兼容端点接入。
+# Action 运行前先写 ~/.pi/agent/models.json，注册自定义 provider `bailian`，
+# 端点取自 secret API_BASE_URL，密钥通过环境变量 API_KEY 注入，不落盘到仓库。
 
 name: Pi Agent
 
@@ -41,11 +45,46 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Configure Alibaba Cloud Bailian provider
+        env:
+          BAILIAN_BASE_URL: ${{ secrets.API_BASE_URL }}
+        run: |
+          mkdir -p "$HOME/.pi/agent"
+          python3 - <<'PY'
+          import json
+          import os
+
+          config = {
+              "$schema": "https://pi.dev/schemas/models.schema.json",
+              "providers": {
+                  "bailian": {
+                      "name": "Alibaba Cloud Bailian",
+                      "baseUrl": os.environ["BAILIAN_BASE_URL"].strip().rstrip("/"),
+                      "api": "openai-completions",
+                      "apiKey": "$API_KEY",
+                      "models": [
+                          {
+                              "id": "deepseek-v4.1-flash",
+                              "name": "DeepSeek V4.1 Flash",
+                              "reasoning": True,
+                              "input": ["text"],
+                              "contextWindow": 1000000,
+                              "maxTokens": 384000,
+                          }
+                      ],
+                  }
+              },
+          }
+          with open(os.path.expanduser("~/.pi/agent/models.json"), "w", encoding="utf-8") as f:
+              json.dump(config, f, ensure_ascii=False, indent=2)
+          PY
       - uses: shaftoe/pi-coding-agent-action@v2
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          provider: deepseek
-          model: deepseek-flash
+          provider: bailian
+          model: deepseek-v4.1-flash
           token: ${{ secrets.API_KEY }}
           base_url: ${{ secrets.API_BASE_URL }}
           load_builtin_extensions: true
