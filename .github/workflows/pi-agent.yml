@@ -45,7 +45,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           provider: openai
-          model: deepseek-v4-pro
+          model: deepseek-flash
           token: ${{ secrets.API_KEY }}
           base_url: ${{ secrets.API_BASE_URL }}
           load_builtin_extensions: true
