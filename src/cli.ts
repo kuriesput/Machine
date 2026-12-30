@@ -1,4 +1,13 @@
-// CLI entry placeholder for the local directory snapshot comparator.
-// Commands, argument parsing, and business logic are added after the
-// iteration gate for the corresponding AC is signed by the student.
-export {};
+export interface RunCliOptions {
+  cwd?: string;
+  stdout?: (text: string) => void;
+  stderr?: (text: string) => void;
+}
+
+/**
+ * CLI 真实入口。迭代 2 只实现 AC-1.1 的 `snapshot take`。
+ * 目前是让验收测试先看到红的最小占位，AC 实现后替换。
+ */
+export async function runCli(_argv: string[], _options: RunCliOptions = {}): Promise<number> {
+  return 1;
+}
