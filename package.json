@@ -7,7 +7,8 @@
     "check": "tsc --noEmit",
     "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
     "test": "vitest run",
-    "verify": "pnpm check && pnpm lint && pnpm test"
+    "verify": "pnpm check && pnpm lint && pnpm test",
+    "snapshot": "tsx src/cli.ts snapshot"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -15,6 +16,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
