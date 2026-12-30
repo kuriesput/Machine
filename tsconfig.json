@@ -3,9 +3,11 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "esModuleInterop": true,
     "strict": true,
     "skipLibCheck": true,
     "experimentalDecorators": true,
+    "types": ["node"],
     "noEmit": true
   },
   "include": ["src", "tests", "vitest.config.ts"],
